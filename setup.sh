@@ -110,6 +110,8 @@ mkdir -p ~/.codex ~/.claude
 link "$DOTFILES/agents/global.md" ~/.codex/AGENTS.md
 link "$DOTFILES/agents/global.md" ~/.claude/CLAUDE.md
 link "$DOTFILES/config/claude/settings.json" ~/.claude/settings.json
+mkdir -p ~/.config/opencode
+link "$DOTFILES/config/opencode/cli.json" ~/.config/opencode/cli.json
 mkdir -p ~/.pi/agent
 link "$DOTFILES/agents/global.md" ~/.pi/agent/AGENTS.md
 link "$DOTFILES/config/pi/keybindings.json" ~/.pi/agent/keybindings.json

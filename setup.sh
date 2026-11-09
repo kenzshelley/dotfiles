@@ -48,13 +48,6 @@ if [ ! -d "$HOME/.tmux/plugins/tpm" ]; then
   git clone https://github.com/tmux-plugins/tpm ~/.tmux/plugins/tpm
 fi
 
-# Install base16 shell
-if [ ! -d "$HOME/.config/base16-shell" ]; then
-  echo "Installing base16 shell"
-  git clone https://github.com/chriskempson/base16-shell.git ~/.config/base16-shell
-fi
-
-
 # Link dotfiles
 mkdir -p ~/.config
 

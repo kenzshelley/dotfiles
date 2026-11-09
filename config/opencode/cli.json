@@ -8,5 +8,9 @@
   },
   "tabs": {
     "mode": "off"
+  },
+  "cursor": {
+    "style": "line",
+    "blinking": true
   }
 }

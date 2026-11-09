@@ -108,6 +108,7 @@ link "$DOTFILES/config/worktrunk/config.toml" ~/.config/worktrunk/config.toml
 mkdir -p ~/.config/opencode
 link "$DOTFILES/agents/global.md" ~/.config/opencode/AGENTS.md
 link "$DOTFILES/config/opencode/cli.json" ~/.config/opencode/cli.json
+link "$DOTFILES/config/opencode/opencode.json" ~/.config/opencode/opencode.json
 mkdir -p ~/.pi/agent
 link "$DOTFILES/agents/global.md" ~/.pi/agent/AGENTS.md
 link "$DOTFILES/config/pi/keybindings.json" ~/.pi/agent/keybindings.json

@@ -5,5 +5,8 @@
   ],
   "theme": {
     "name": "nord"
+  },
+  "tabs": {
+    "mode": "off"
   }
 }

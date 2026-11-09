@@ -9,6 +9,9 @@
   "tabs": {
     "mode": "off"
   },
+  "session": {
+    "sidebar": "hide"
+  },
   "cursor": {
     "style": "line",
     "blinking": true

@@ -24,6 +24,8 @@ Follow repo-local conventions over these personal defaults.
 ## Branches and Worktrees
 
 - Prefix personal branches with `mshelley.`.
+- Use Worktrunk (`wt`) to create, switch, and inspect Git worktrees,
+  following the repository's branch and worktree directory conventions.
 - For repository code changes, default to a new worktree under
   `~/programming/worktrees/[repo-name]/`. Reuse the current worktree when I explicitly
   ask to continue existing work; related stacked PRs may share a worktree.

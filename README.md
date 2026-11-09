@@ -8,6 +8,16 @@
 4. Set iterm fonts (preferences -> profiles -> text)
 5. Use pyenv to install preferred python version
 
+## Worktrunk
+
+Setup installs Worktrunk, links its configuration, and installs its Codex and
+OpenCode integrations. Run `./setup_worktrunk.sh` to retry agent installation
+after installing the Codex CLI. Existing OpenCode skills are preserved; new
+installs use the official Worktrunk skill from v0.81.0.
+
+Open a new shell, then run `wt list` or `wt switch -c mshelley.my-feature`.
+New worktrees go under `~/programming/worktrees/<repo>/<branch>`.
+
 ## Git Setup
 
 git-credential-manager handles storing your github personal access token in mac os keychain.

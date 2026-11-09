@@ -103,11 +103,16 @@ mkdir -p ~/.codex ~/.claude
 link "$DOTFILES/agents/global.md" ~/.codex/AGENTS.md
 link "$DOTFILES/agents/global.md" ~/.claude/CLAUDE.md
 link "$DOTFILES/config/claude/settings.json" ~/.claude/settings.json
+mkdir -p ~/.config/worktrunk
+link "$DOTFILES/config/worktrunk/config.toml" ~/.config/worktrunk/config.toml
 mkdir -p ~/.config/opencode
+link "$DOTFILES/agents/global.md" ~/.config/opencode/AGENTS.md
 link "$DOTFILES/config/opencode/cli.json" ~/.config/opencode/cli.json
 mkdir -p ~/.pi/agent
 link "$DOTFILES/agents/global.md" ~/.pi/agent/AGENTS.md
 link "$DOTFILES/config/pi/keybindings.json" ~/.pi/agent/keybindings.json
+
+"$DOTFILES/setup_worktrunk.sh"
 
 # Wire up git delta config without overwriting ~/.gitconfig credentials
 git config --global include.path "$DOTFILES/config/git/gitconfig"

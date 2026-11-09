@@ -220,6 +220,10 @@ zmodload -i zsh/complist
 compinit
 # End of lines added by compinstall
 
+if command -v wt >/dev/null 2>&1; then
+  eval "$(wt config shell init zsh)"
+fi
+
 # Enable cloning from github
 alias git_certs='watch -n 240 "ssh -T org-49461806@github.com;ssh-add -D;ssh-add -K"' 
 

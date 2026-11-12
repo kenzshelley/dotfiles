@@ -113,6 +113,7 @@ mkdir -p ~/.pi/agent
 link "$DOTFILES/agents/global.md" ~/.pi/agent/AGENTS.md
 link "$DOTFILES/config/pi/keybindings.json" ~/.pi/agent/keybindings.json
 
+"$DOTFILES/setup_agent_skills.sh"
 "$DOTFILES/setup_worktrunk.sh"
 
 # Wire up git delta config without overwriting ~/.gitconfig credentials

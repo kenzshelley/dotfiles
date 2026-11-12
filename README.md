@@ -8,6 +8,14 @@
 4. Set iterm fonts (preferences -> profiles -> text)
 5. Use pyenv to install preferred python version
 
+## Shared agent skills
+
+Personal skills live in `agents/skills/`. Setup links each one into
+`~/.agents/skills/`, which Codex and OpenCode discover globally. Run
+`./setup_agent_skills.sh` to install skills without running the full setup.
+Existing skills are preserved. Each agent needs its own Notion and Linear
+connections to use `write-design` and `design-tickets`.
+
 ## Worktrunk
 
 Setup installs Worktrunk, links its configuration, and installs its Codex and

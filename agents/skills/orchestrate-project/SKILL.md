@@ -10,8 +10,9 @@ disable-model-invocation: true
    and repository guides. Honor ticket dependencies. Ask for missing input or
    consequential decisions, not routine implementation approval.
 2. Parallelize independent work; give overlapping changes one owner. When Rex
-   is installed, use its skill to launch implementors in the current tab's panes
-   unless directed otherwise. Otherwise use available agent tools. Assign started
+   is installed, use its skill to launch implementors in interactive mode in the
+   current tab's panes, not headless or one-shot mode, unless directed otherwise.
+   Otherwise use available agent tools. Assign started
    tickets to the user and mark In Progress.
 3. Give agents scope, ownership, acceptance criteria, and exact dependency
    commits. Verify they start. Keep a compact ticket/agent/branch/PR record and

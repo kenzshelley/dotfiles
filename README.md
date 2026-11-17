@@ -11,7 +11,8 @@
 ## Shared agent skills
 
 Personal skills live in `agents/skills/`. Setup links each one into
-`~/.agents/skills/`, which Codex and OpenCode discover globally. Run
+`~/.agents/skills/`, which Codex and OpenCode discover globally, and mirrors
+every skill there into `~/.claude/skills/` for Claude Code. Run
 `./setup_agent_skills.sh` to install skills without running the full setup.
 Existing skills are preserved. Each agent needs its own Notion and Linear
 connections to use `write-design` and `design-tickets`.

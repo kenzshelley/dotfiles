@@ -17,6 +17,9 @@ disable-model-invocation: true
 3. Give agents scope, ownership, acceptance criteria, and exact dependency
    commits. Verify they start. Keep a compact ticket/agent/branch/PR record and
    reliable completion notifications; recover stalled agents and handoffs.
+   Never use `codex queue` for agent communication. Use collaboration tools or
+   Rex worker panes and shared status files. Keep agent reports out of the user's
+   prompt queue.
 4. Have implementors continue through tests, simplify, independent review, and
    fixes before opening PRs. Use existing skills. Fix suggestions they agree with,
    explain substantive disagreements, and resolve required blockers. Integrate

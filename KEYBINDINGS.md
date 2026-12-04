@@ -72,6 +72,12 @@ a native neighbor takes precedence over tmux. SSH sessions keep the tmux navigat
 
 ---
 
+## Rex
+
+`setup.sh` links `config/rex/init.lua` to `~/.config/rex/init.lua` by default.
+Press `Ctrl-X`, release it, then press `[` to enter copy mode. Press `Esc` to
+leave copy mode. Run `rex config reload` after editing the config.
+
 ## Herdr
 
 Config: `config/herdr/config.toml`, linked to `~/.config/herdr/config.toml`.

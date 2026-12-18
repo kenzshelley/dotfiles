@@ -104,14 +104,6 @@ link "$DOTFILES/config/cursor/settings.json"   "$CURSOR_USER/settings.json"
 link "$DOTFILES/config/cursor/keybindings.json" "$CURSOR_USER/keybindings.json"
 mkdir -p ~/.codex ~/.claude
 link "$DOTFILES/agents/global.md" ~/.codex/AGENTS.md
-CODEX_CONFIG_DIR="${CODEX_HOME:-$HOME/.codex}"
-mkdir -p "$CODEX_CONFIG_DIR/hooks"
-codex_cleanup_source="$DOTFILES/config/codex/worktree-cleanup.py"
-codex_cleanup_link="$CODEX_CONFIG_DIR/hooks/worktree-cleanup.py"
-link "$codex_cleanup_source" "$codex_cleanup_link"
-if [ -L "$codex_cleanup_link" ] && [ "$(readlink "$codex_cleanup_link")" = "$codex_cleanup_source" ]; then
-    /usr/bin/python3 "$codex_cleanup_link" register-hook
-fi
 link "$DOTFILES/agents/global.md" ~/.claude/CLAUDE.md
 link "$DOTFILES/config/claude/settings.json" ~/.claude/settings.json
 mkdir -p ~/.config/worktrunk

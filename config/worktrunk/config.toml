@@ -1,1 +1,9 @@
 worktree-path = "~/programming/worktrees/{{ repo }}/{{ branch | sanitize }}"
+
+[pre-start]
+codex-worktree-owner = '''
+cleanup_hook="${CODEX_HOME:-$HOME/.codex}/hooks/worktree-cleanup.py"
+if [ -n "${CODEX_THREAD_ID:-}" ] && [ -r "$cleanup_hook" ]; then
+    /usr/bin/python3 "$cleanup_hook" mark
+fi
+'''

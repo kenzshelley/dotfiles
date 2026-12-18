@@ -27,6 +27,11 @@ installs use the official Worktrunk skill from v0.81.0.
 Open a new shell, then run `wt list` or `wt switch -c mshelley.my-feature`.
 New worktrees go under `~/programming/worktrees/<repo>/<branch>`.
 
+Setup also installs a Codex `Stop` hook. Trust it in Codex with `/hooks`.
+It offers to remove clean, integrated worktrees and their local branches once
+per worktree, after the Codex session that created them through Worktrunk
+finishes a turn in the same repository. Reply `yes` to the offer to clean up.
+
 ## Git Setup
 
 git-credential-manager handles storing your github personal access token in mac os keychain.

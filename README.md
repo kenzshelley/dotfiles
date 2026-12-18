@@ -27,10 +27,12 @@ installs use the official Worktrunk skill from v0.81.0.
 Open a new shell, then run `wt list` or `wt switch -c mshelley.my-feature`.
 New worktrees go under `~/programming/worktrees/<repo>/<branch>`.
 
-Setup also installs a Codex `Stop` hook. Trust it in Codex with `/hooks`.
-It offers to remove clean, integrated worktrees and their local branches once
-per worktree, after the Codex session that created them through Worktrunk
-finishes a turn in the same repository. Reply `yes` to the offer to clean up.
+Setup also installs Codex worktree cleanup hooks. Trust them in Codex with
+`/hooks`. When a turn ends, Codex offers to remove clean, integrated worktrees
+and their local branches once per worktree, in the session that created them
+through Worktrunk. Reply `yes` to the offer to clean up. If you interrupt the
+turn, the hook can show a reminder. Send `check worktree cleanup` in the same
+chat to review the worktrees on the next turn.
 
 ## Git Setup
 

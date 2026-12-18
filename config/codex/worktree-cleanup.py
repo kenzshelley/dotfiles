@@ -12,6 +12,7 @@ import tempfile
 OWNER = 'codex-worktree-owner'
 OFFERED = 'codex-worktree-cleanup-offered'
 PYTHON = '/usr/bin/python3'
+PRUNE_TIMEOUT = 60
 
 
 def codex_home():
@@ -22,11 +23,21 @@ def register_hook():
     config = codex_home() / 'hooks.json'
     target = config.resolve()
     data = json.loads(target.read_text()) if target.exists() else {}
-    stop = data.setdefault('hooks', {}).setdefault('Stop', [])
-    command = f'{PYTHON} "${{CODEX_HOME:-$HOME/.codex}}/hooks/worktree-cleanup.py" offer'
-    if any(hook.get('command') == command for group in stop for hook in group['hooks']):
+    hooks = data.setdefault('hooks', {})
+    updated = False
+    for event, action, timeout in (('Stop', 'offer', PRUNE_TIMEOUT + 15), ('Interrupt', 'interrupt', 3)):
+        groups = hooks.setdefault(event, [])
+        command = f'{PYTHON} "${{CODEX_HOME:-$HOME/.codex}}/hooks/worktree-cleanup.py" {action}'
+        handler = next((hook for group in groups for hook in group['hooks']
+                        if hook.get('command') == command), None)
+        if handler is None:
+            groups.append({'hooks': [{'type': 'command', 'command': command, 'timeout': timeout}]})
+            updated = True
+        elif handler.get('timeout') != timeout:
+            handler['timeout'] = timeout
+            updated = True
+    if not updated:
         return
-    stop.append({'hooks': [{'type': 'command', 'command': command, 'timeout': 12}]})
 
     with tempfile.NamedTemporaryFile(mode='w', dir=target.parent, delete=False) as temporary:
         pending = Path(temporary.name)
@@ -74,21 +85,25 @@ def worktrunk(cwd, *args):
     return ['wt', '-C', cwd, '--config-set', 'remove.delete-branch=true', *args]
 
 
-def eligible_worktrees(cwd, session, *, offered):
+def owned_worktrees(cwd, session, *, offered):
     common_dir = git_path(cwd, '--git-common-dir')
     if not common_dir:
-        return
-    owned = {
+        return set()
+    return {
         marker.parent for marker in common_dir.glob(f'worktrees/*/{OWNER}')
         if belongs_to(marker.parent, session) and (marker.parent / OFFERED).is_file() == offered
     }
+
+
+def eligible_worktrees(cwd, session, *, offered):
+    owned = owned_worktrees(cwd, session, offered=offered)
     if not owned:
         return
 
     current = git_path(cwd, '--show-toplevel')
     result = subprocess.run(
         worktrunk(cwd, 'step', 'prune', '--dry-run', '--min-age=0s', '--format=json'),
-        capture_output=True, text=True, timeout=7, check=True,
+        capture_output=True, text=True, timeout=PRUNE_TIMEOUT, check=True,
     )
     output = result.stdout.strip()
     rows = json.loads(output) if output.startswith('[') else map(json.loads, output.splitlines())
@@ -146,15 +161,27 @@ def remove(cwd, paths):
     return 0
 
 
+def remind_on_interrupt():
+    event = json.load(sys.stdin)
+    session = event.get('session_id')
+    if session and owned_worktrees(event['cwd'], session, offered=False):
+        print(json.dumps({
+            'systemMessage': (
+                'This session has Worktrunk worktrees to review. '
+                'Send "check worktree cleanup" in this chat to see what can be removed.'
+            ),
+        }))
+
+
 if __name__ == '__main__':
     action, *args = sys.argv[1:]
     if action == 'register-hook':
         register_hook()
     elif action == 'mark':
         mark()
-    elif action == 'offer':
+    elif action in ('offer', 'interrupt'):
         try:
-            offer()
+            (offer if action == 'offer' else remind_on_interrupt)()
         except (OSError, ValueError, subprocess.SubprocessError) as error:
             print(json.dumps({'systemMessage': f'Worktree cleanup check failed. {error}'}))
     elif action == 'remove':

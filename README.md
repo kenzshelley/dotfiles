@@ -33,6 +33,9 @@ and their local branches once per worktree, in the session that created them
 through Worktrunk. Reply `yes` to the offer to clean up. If you interrupt the
 turn, the hook can show a reminder. Send `check worktree cleanup` in the same
 chat to review the worktrees on the next turn.
+On macOS, closing a Rex pane opens a confirmation dialog if that Codex session
+has eligible worktrees. The dialog appears after Rex releases the pane, which
+can take until the undo-close window expires.
 
 ## Git Setup
 

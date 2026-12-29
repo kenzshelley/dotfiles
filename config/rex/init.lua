@@ -45,6 +45,7 @@ rex.bind("ctrl+x>w", "session.switch")
 rex.bind("ctrl+x>shift+n", "session.next")
 rex.bind("ctrl+x>shift+p", "session.previous")
 rex.bind("ctrl+x>shift+s", "client.settings")
+rex.bind("ctrl+x>.", "session.rename")
 
 -- Ghostty pane navigation.
 rex.bind("ctrl+h", "pane.focus", { direction = "left" })

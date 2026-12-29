@@ -19,8 +19,6 @@ rex.bind("repeat/l", "pane.resize", { amount = 2, direction = "right" })
 rex.bind("ctrl+x>h", "pane.split", { direction = "right" })
 rex.bind("ctrl+x>v", "pane.split", { direction = "down" })
 rex.bind("ctrl+x>e", "pane.balance")
-
--- Herdr bindings without shared keys.
 rex.bind("ctrl+x>left", "pane.focus", { direction = "left" })
 rex.bind("ctrl+x>down", "pane.focus", { direction = "down" })
 rex.bind("ctrl+x>up", "pane.focus", { direction = "up" })

@@ -8,7 +8,7 @@ Follow repo-local conventions over these personal defaults.
 - Keep changes focused and follow existing repo patterns. Avoid unrelated refactors.
 - Proceed on reasonable, low-risk assumptions and state them. Ask when ambiguity
   could cause data loss, security issues, production impact, or substantial wasted work.
-- Keep communication concise and concrete. Explain meaningful tradeoffs.
+- Speak using ASD-STE100. Keep communication concise and concrete. Explain meaningful tradeoffs. 
 
 ## Ownership and Safety
 

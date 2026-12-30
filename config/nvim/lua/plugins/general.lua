@@ -74,7 +74,7 @@ return {
   {
     "christoomey/vim-tmux-navigator",
     cond = function()
-      return vim.env.HERDR_ENV ~= "1" and not require("config.navigation").uses_native_splits()
+      return vim.env.HERDR_ENV ~= "1" and not require("config.navigation").uses_smart_splits()
     end,
     cmd = {
       "TmuxNavigateLeft",
@@ -117,15 +117,31 @@ return {
     version = "^3.0.0",
     lazy = false,
     cond = function()
-      return require("config.navigation").uses_native_splits()
+      return require("config.navigation").uses_smart_splits()
     end,
     dependencies = {
-      { "smart-splits-nvim/backend-ghostty", opts = {} },
+      {
+        "smart-splits-nvim/backend-ghostty",
+        cond = function()
+          return require("config.navigation").uses_native_splits()
+        end,
+        opts = {},
+      },
+      {
+        "rawnly/smart-splits-backend-rex",
+        cond = function()
+          return require("config.navigation").uses_rex()
+        end,
+        opts = {},
+      },
     },
-    opts = {
-      mux = { backend = "smart-splits-backend-ghostty" },
-      move = { at_edge = "stop" },
-    },
+    opts = function()
+      local backend = require("config.navigation").uses_rex() and "rex" or "ghostty"
+      return {
+        mux = { backend = "smart-splits-backend-" .. backend },
+        move = { at_edge = "stop" },
+      }
+    end,
     config = function(_, opts)
       local splits = require("smart-splits")
       splits.setup(opts)

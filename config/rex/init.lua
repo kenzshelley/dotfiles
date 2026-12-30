@@ -47,11 +47,24 @@ rex.bind("ctrl+x>shift+p", "session.previous")
 rex.bind("ctrl+x>shift+s", "client.settings")
 rex.bind("ctrl+x>.", "session.rename")
 
--- Ghostty pane navigation.
-rex.bind("ctrl+h", "pane.focus", { direction = "left" })
-rex.bind("ctrl+j", "pane.focus", { direction = "down" })
-rex.bind("ctrl+k", "pane.focus", { direction = "up" })
-rex.bind("ctrl+l", "pane.focus", { direction = "right" })
+-- Ctrl+h/j/k/l move between panes. Neovim gets the key when it is in front, and
+-- smart-splits-backend-rex moves to the next Rex pane at a Neovim edge.
+local function is_nvim(block_id)
+  local res = rex.block.call("com.superlogical.terminal", "process", { block_id = block_id })
+  local fg = res and res.foreground or {}
+  for _, name in ipairs({ fg.name or "", fg.argv0 or "" }) do
+    if name:match("[^/]*$"):match("^n?vim") then return true end
+  end
+  return false
+end
+
+for key, direction in pairs({ h = "left", j = "down", k = "up", l = "right" }) do
+  rex.bind("ctrl+" .. key, function(ctx)
+    if is_nvim(ctx.block_id) then return false end
+    rex.session.focus_direction({ direction = direction })
+    return true
+  end)
+end
 
 -- The worktree the Claude session in this pane last used, or nil. Claude's own
 -- process stays in the directory it was started in.

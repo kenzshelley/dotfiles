@@ -20,6 +20,7 @@
   "plenary.nvim": { "branch": "master", "commit": "74b06c6c75e4eeb3108ec01852001636d85a932b" },
   "render-markdown.nvim": { "branch": "main", "commit": "980585a14875971b375d7736e1ac35152834fce0" },
   "reviewr.nvim": { "branch": "main", "commit": "0c97dcaabcca99b16bb6c68b0c1197e0e8ab08f6" },
+  "smart-splits-backend-rex": { "branch": "master", "commit": "66b483d6b04adddc0dc6341adb81396c64e8f1d5" },
   "smart-splits.nvim": { "branch": "master", "commit": "5fd4fe53c2df2009e689f61511e3c474a9eccbaf" },
   "supermaven-nvim": { "branch": "main", "commit": "07d20fce48a5629686aefb0a7cd4b25e33947d50" },
   "vim-commentary": { "branch": "master", "commit": "64a654ef4a20db1727938338310209b6a63f60c9" },

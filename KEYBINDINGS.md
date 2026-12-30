@@ -20,7 +20,7 @@
 | `<C-f>` | Live grep across project (fzf-lua) |
 | `<C-b>` | Fuzzy buffer picker (fzf-lua) |
 | `<C-n>` | Toggle NERDTree file browser |
-| `<C-h/j/k/l>` | Navigate Neovim splits, then Herdr or Ghostty/cmux panes at an edge; uses vim-tmux-navigator inside tmux |
+| `<C-h/j/k/l>` | Navigate Neovim splits, then Rex, Herdr or Ghostty/cmux panes at an edge; uses vim-tmux-navigator inside tmux |
 | `<C-\>` | Previous Neovim window in native terminals; previous pane in tmux |
 
 Native navigation uses smart-splits and backend-ghostty on macOS. Allow the
@@ -77,6 +77,10 @@ a native neighbor takes precedence over tmux. SSH sessions keep the tmux navigat
 `setup.sh` links `config/rex/init.lua` to `~/.config/rex/init.lua` by default.
 Press `Ctrl-X`, release it, then press `[` to enter copy mode. Press `Esc` to
 leave copy mode. Run `rex config reload` after editing the config.
+
+`Ctrl-h/j/k/l` move between Rex panes, and through Neovim splits first when Neovim
+is in front. Neovim uses smart-splits with `rawnly/smart-splits-backend-rex`. Run
+`:checkhealth smart-splits` inside Rex to diagnose navigation.
 
 `Cmd-R` shows or hides a reviewr.nvim branch review beside the focused pane. In a
 Claude Code pane, a new review opens in the linked worktree Claude used most

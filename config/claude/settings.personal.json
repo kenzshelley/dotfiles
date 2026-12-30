@@ -4,6 +4,10 @@
     "CLAUDE_AUTOCOMPACT_PCT_OVERRIDE": "50",
     "CLAUDE_CODE_SUBAGENT_MODEL": "haiku"
   },
+  "attribution": {
+    "commit": "",
+    "pr": ""
+  },
   "hooks": {
     "SessionStart": [
       {
@@ -20,12 +24,9 @@
   "enabledPlugins": {
     "frontend-design@anthropic-plugin-directory": true,
     "linear@anthropic-plugin-directory": true,
-    "code-simplifier@anthropic-plugin-directory": true
+    "code-simplifier@anthropic-plugin-directory": true,
+    "expo@claude-plugins-official": true
   },
   "effortLevel": "medium",
-  "tui": "fullscreen",
-  "attribution": {
-    "commit": "",
-    "pr": ""
-  }
+  "tui": "fullscreen"
 }

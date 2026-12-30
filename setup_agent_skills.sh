@@ -40,6 +40,32 @@ install_skill() {
 install_skill mattpocock/skills codebase-design
 install_skill mattpocock/skills domain-modeling
 
+# install_skill_as REPOSITORY SKILL ALIAS: install skills/SKILL under another name.
+# `npx skills` cannot rename a skill, so rename a temporary copy and install that.
+install_skill_as() (
+    repository="$1" skill="$2" alias="$3"
+    checkout="$(mktemp -d)"
+    trap 'rm -rf "$checkout"' EXIT
+    source="$checkout/skills/$skill"
+
+    if ! git clone --quiet --depth 1 "https://github.com/$repository.git" "$checkout" ||
+        ! grep -q "^name: $skill\$" "$source/SKILL.md"; then
+        echo "WARNING: could not fetch skill $skill from $repository."
+        return
+    fi
+
+    # Codex takes the name from SKILL.md and its UI text from agents/openai.yaml.
+    NAME="$skill" ALIAS="$alias" perl -pi -e 's/^name: \Q$ENV{NAME}\E$/name: $ENV{ALIAS}/' "$source/SKILL.md"
+    if [ -f "$source/agents/openai.yaml" ]; then
+        NAME="$skill" ALIAS="$alias" perl -pi -e \
+            's/\$\Q$ENV{NAME}\E\b/\$$ENV{ALIAS}/g; s/^(\s*display_name:).*/$1 "$ENV{ALIAS}"/' \
+            "$source/agents/openai.yaml"
+    fi
+    install_skill "$source" "$alias"
+)
+
+install_skill_as heydamir/unslop unslop unslop-ui
+
 # Claude Code reads only ~/.claude/skills, so mirror every shared skill there.
 for source in "$skills_dir"/*; do
     [ -f "$source/SKILL.md" ] || continue

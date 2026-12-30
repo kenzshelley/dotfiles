@@ -25,6 +25,9 @@ connections to use `write-design` and `design-tickets`.
 
 Skills from other repositories are not stored here. `setup_agent_skills.sh` installs
 their latest versions with `npx skills`. Run it again to update them.
+`install_skill_as` installs a skill under a different name: `unslop` from
+`heydamir/unslop` becomes `unslop-ui` (`/unslop-ui` in Claude Code, `$unslop-ui`
+in Codex).
 
 ## Worktrunk
 

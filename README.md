@@ -23,6 +23,9 @@ every skill there into `~/.claude/skills/` for Claude Code. Run
 Existing skills are preserved. Each agent needs its own Notion and Linear
 connections to use `write-design` and `design-tickets`.
 
+Skills from other repositories are not stored here. `setup_agent_skills.sh` installs
+their latest versions with `npx skills`. Run it again to update them.
+
 ## Worktrunk
 
 Setup installs Worktrunk, links its configuration, and installs its Codex and

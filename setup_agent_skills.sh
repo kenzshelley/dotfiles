@@ -25,6 +25,21 @@ for source in "$dotfiles_dir"/agents/skills/*; do
     link_skill "$source" "$skills_dir/$(basename "$source")"
 done
 
+# Skills from other repositories. Each run installs the latest version.
+# install_skill REPOSITORY SKILL
+install_skill() {
+    if ! command -v npx >/dev/null 2>&1; then
+        echo "WARNING: npx not found; skipping skill $2 from $1."
+        return
+    fi
+    DISABLE_TELEMETRY=1 npx --yes skills@latest add "$1" --skill "$2" \
+        --global --agent codex claude-code --yes </dev/null >/dev/null ||
+        echo "WARNING: could not install skill $2 from $1."
+}
+
+install_skill mattpocock/skills codebase-design
+install_skill mattpocock/skills domain-modeling
+
 # Claude Code reads only ~/.claude/skills, so mirror every shared skill there.
 for source in "$skills_dir"/*; do
     [ -f "$source/SKILL.md" ] || continue

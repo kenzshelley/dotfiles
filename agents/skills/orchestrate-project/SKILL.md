@@ -12,18 +12,18 @@ disable-model-invocation: true
 2. Parallelize independent work; give overlapping changes one owner. When Rex
    is installed, use its skill to launch implementors in interactive mode in the
    current tab's panes, not headless or one-shot mode, unless directed otherwise.
-   Otherwise use available agent tools. Assign started
-   tickets to the user and mark In Progress.
+   Otherwise use available agent tools.
 3. Give agents scope, ownership, acceptance criteria, and exact dependency
    commits. Verify they start. Keep a compact ticket/agent/branch/PR record and
    reliable completion notifications; recover stalled agents and handoffs.
    Never use `codex queue` for agent communication. Use collaboration tools or
    Rex worker panes and shared status files. Keep agent reports out of the user's
    prompt queue.
-4. Have implementors continue through tests, simplify, independent review, and
-   fixes before opening PRs. Use existing skills. Fix suggestions they agree with,
-   explain substantive disagreements, and resolve required blockers. Integrate
-   early; reuse validation evidence and rerun checks affected by changes.
+4. Tell each implementor to use the `implement` skill for its ticket. That skill
+   owns the ticket's assignee and status, the review, and the PR. Do not add a second
+   review. Tell implementors to send "Ask the user" findings and other questions to
+   you, not to the user. Combine them, ask the user once, and send the answers back.
+   Integrate early; reuse validation evidence and rerun checks affected by changes.
 5. Use GitHub stacks for genuine PR dependencies, not independent work. Coordinate
    upstream changes and downstream refreshes in dependency order. Preserve local
    work, avoid concurrent branch updates, and verify PR bases and diffs. Restack
@@ -33,7 +33,7 @@ disable-model-invocation: true
    and editing descriptions are allowed. Report GitHub issues, PR feedback, and
    CI failures; do not automatically fix them without assignment.
 7. Own completion through tested, reviewed PRs or specific user-blocking decisions.
-   Move ready tickets to In Review, not Done. Keep unauthorized remote inspection,
+   Confirm that ready tickets are In Review, not Done. Keep unauthorized remote inspection,
    shared-data changes, deployments, and merges separate from code preparation.
 8. Report new PRs, substantive blockers, and completion only. Finish with PR links,
    dependency order, validation limits, and rollout risks. Apply `unslop`.

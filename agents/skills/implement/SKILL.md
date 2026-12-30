@@ -26,5 +26,8 @@ unless the user asks.
    "Ask the user" findings. Push any changes that they approve to the same pull
    request.
 
+If an orchestrator assigned the task, send your questions, findings, and links to the
+orchestrator instead of the user.
+
 If you stop before the pull request is open, leave the ticket In Progress and report
 what remains.

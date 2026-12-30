@@ -149,6 +149,11 @@ return {
       view = { merge_tool = { layout = "diff3_mixed" } },
     },
   },
+  {
+    "paul-enz/reviewr.nvim", -- comment on diffs and send the review to an agent
+    cmd = { "ReviewrOpen", "ReviewrScope", "ReviewrComment", "ReviewrTurn", "ReviewrExport", "ReviewrClear" },
+    opts = {},
+  },
   { "kylechui/nvim-surround", version = "*", event = "VeryLazy", config = true },
   "tpope/vim-repeat", -- repeat plugin commands with .
   {

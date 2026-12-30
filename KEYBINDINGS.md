@@ -78,6 +78,12 @@ a native neighbor takes precedence over tmux. SSH sessions keep the tmux navigat
 Press `Ctrl-X`, release it, then press `[` to enter copy mode. Press `Esc` to
 leave copy mode. Run `rex config reload` after editing the config.
 
+`Cmd-R` shows or hides a reviewr.nvim branch review beside the focused pane. In a
+Claude Code pane, a new review opens in the linked worktree Claude used most
+recently, found by `config/rex/claude_worktree.py`; otherwise it uses the pane's
+directory. To move an open review to another worktree, close it with `q` and press
+`Cmd-R` again. Run `rex config reload` after updating reviewr.nvim.
+
 ## Herdr
 
 Config: `config/herdr/config.toml`, linked to `~/.config/herdr/config.toml`.

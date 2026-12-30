@@ -71,6 +71,7 @@ link "$DOTFILES/config/tmux/tmux.conf"       ~/.tmux.conf
 REX_CONFIG_DIR="${XDG_CONFIG_HOME:-$HOME/.config}/rex"
 mkdir -p "$REX_CONFIG_DIR"
 link "$DOTFILES/config/rex/init.lua" "$REX_CONFIG_DIR/init.lua"
+link "$DOTFILES/config/rex/claude_worktree.py" "$REX_CONFIG_DIR/claude_worktree.py"
 mkdir -p ~/.config/herdr
 link "$DOTFILES/config/herdr/config.toml" ~/.config/herdr/config.toml
 mkdir -p ~/.local/bin

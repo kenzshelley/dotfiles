@@ -47,6 +47,25 @@ rex.bind("ctrl+x>shift+p", "session.previous")
 rex.bind("ctrl+x>shift+s", "client.settings")
 rex.bind("ctrl+x>.", "session.rename")
 
+rex.action({
+  name = "browser",
+  title = "Open Browser Pane",
+  run = function(ctx)
+    local _, err = rex.session.new_split({
+      anchor_id = ctx.block_id,
+      direction = "horizontal",
+      side = "after",
+      focus = true,
+      layout = rex.layout.block({
+        flavor = "com.superlogical.terminal.shell",
+        options = { command = { "/opt/homebrew/bin/terminal-browser" } },
+      }),
+    })
+    if err then error(err, 0) end
+  end,
+})
+rex.bind("ctrl+x>t", "browser")
+
 -- Ctrl+h/j/k/l move between panes. Neovim gets the key when it is in front, and
 -- smart-splits-backend-rex moves to the next Rex pane at a Neovim edge.
 local function is_nvim(block_id)

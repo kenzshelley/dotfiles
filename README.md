@@ -8,6 +8,12 @@
 4. Set iterm fonts (preferences -> profiles -> text)
 5. Use pyenv to install preferred python version
 
+## Claude Code settings
+
+Setup links `~/.claude/settings.json` to `config/claude/settings.json` (work) by
+default. On a personal machine, run `touch ~/.personal` before `./setup.sh` to
+link `config/claude/settings.personal.json` instead.
+
 ## Shared agent skills
 
 Personal skills live in `agents/skills/`. Setup links each one into

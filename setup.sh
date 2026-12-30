@@ -105,7 +105,14 @@ link "$DOTFILES/config/cursor/keybindings.json" "$CURSOR_USER/keybindings.json"
 mkdir -p ~/.codex ~/.claude
 link "$DOTFILES/agents/global.md" ~/.codex/AGENTS.md
 link "$DOTFILES/agents/global.md" ~/.claude/CLAUDE.md
-link "$DOTFILES/config/claude/settings.json" ~/.claude/settings.json
+# Work settings are the default; `touch ~/.personal` selects the personal profile.
+if [ -f ~/.personal ]; then
+    CLAUDE_SETTINGS="settings.personal.json"
+else
+    CLAUDE_SETTINGS="settings.json"
+fi
+echo "Using Claude settings profile: $CLAUDE_SETTINGS"
+link "$DOTFILES/config/claude/$CLAUDE_SETTINGS" ~/.claude/settings.json
 mkdir -p ~/.config/worktrunk
 link "$DOTFILES/config/worktrunk/config.toml" ~/.config/worktrunk/config.toml
 mkdir -p ~/.config/opencode
